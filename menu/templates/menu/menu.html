@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content%}
+
+    <section class="home-slider owl-carousel img" style="background-image:url({% static 'images/bg_1.jpg'%});">
+
+      <div class="slider-item" style="background-image: url({% static 'images/bg_3.jpg'%});">
+      	<div class="overlay"></div>
+        <div class="container">
+          <div class="row slider-text justify-content-center align-items-center">
+
+            <div class="col-md-7 col-sm-12 text-center ftco-animate">
+            	<h1 class="mb-3 mt-5 bread">Our menu</h1>
+	            <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home</a></span> <span>Menu</span></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    
+		<section class="ftco-section">
+    	<div class="container">
+    		<div class="row justify-content-center mb-5 pb-3">
+          <div class="col-md-7 heading-section ftco-animate text-center">
+            <h2 class="mb-4">Active discounts</h2>
+            <p>Your favorites, now with a tasty twist. Grab them while you can ❤ </p>
+          </div>
+        </div>
+    	</div>
+
+
+
+<div class="container-wrap">
+    <div class="row no-gutters d-flex">
+        {% for on_sales_group6 in on_sales%}
+            {% for item in on_sales_group6 %}
+        <div class="col-lg-4 d-flex ftco-animate">
+            <div class="services-wrap d-flex w-100">
+                <a href="#" {%if forloop.counter <= 3 %}class="img position-relative" {% else %}class="img position-relative order-lg-last"{% endif %} style="background-image: url({{item.thumbnail.url}});">
+                    <span class="position-absolute bg-warning text-white fw-bold rounded px-2 py-1" style="top: 10px; left: 10px; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%) !important; font-size: 13px; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+                        {{item.discount}}% OFF
+                    </span>
+                </a>
+                <div class="text p-4 d-flex flex-column flex-grow-1">
+                    <h3>{{item.name}}</h3>
+                    <p class="flex-grow-1">{{item.ingredient}} </p>
+                    <div class="mt-auto">
+                        <del class="text-muted me-2">${{ item.price }} </del>
+                        <p class="price"><span>${{item.get_final_price}}</span> <a href="#" class="ml-2 btn btn-white btn-outline-white">Order</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>
+
+
+<section class="ftco-menu">
+    <div class="container-fluid">
+        <div class="row d-md-flex">
+            <div class="col-lg-4 ftco-animate img f-menu-img mb-5 mb-md-0" style="background-image: url({% static 'images/about.jpg' %});">
+            </div>
+            <div class="col-lg-8 ftco-animate p-md-5">
+                <div class="row">
+                    <div class="col-md-12 nav-link-wrap mb-5">
+                        <div class="nav ftco-animate nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                            {% for key in item_categories.keys %}
+                                <a class="nav-link {% if forloop.first %}active{% endif %}" id="{{key}}-tab" data-toggle="pill" href="#{{key}}" role="tab" aria-controls="{{key}}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{key}}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-12 d-flex align-items-center">
+                        <div class="tab-content ftco-animate" id="v-pills-tabContent">
+                            {% for category, items in item_categories.items %}
+                                <div class="tab-pane fade {% if forloop.first %}show active{% endif %}" id="{{category}}" role="tabpanel" aria-labelledby="{{category}}-tab">
+                                    <div class="row">
+                                        {% for item in items %}
+                                            <div class="col-md-4 text-center d-flex">
+                                                <div class="menu-wrap d-flex flex-column w-100">
+                                                    <a href="#" class="menu-img img mb-4" style="background-image: url({{item.thumbnail.url}});"></a>
+                                                    {% if item.discount > 0 %}
+                    									<span class="position-absolute bg-warning text-white fw-bold rounded px-2 py-1" style="top: 10px; left: 10px; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%) !important; font-size: 13px; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+                        								{{item.discount}}% OFF
+                    									</span>
+													{% endif %}
+													<div class="text d-flex flex-column flex-grow-1">
+                                                        <h3><a href="#">{{item.name}}</a></h3>
+                                                        <p class="flex-grow-1">{{item.ingredient}}</p>
+                                                        <div class="mt-auto">
+														{% if item.discount %}
+														<del class="text-muted me-2">{{item.price}}</del>
+														{% endif%}
+                                                            <p class="price"><span>${{item.get_final_price}}</span></p>
+                                                            <p><a href="#" class="btn btn-white btn-outline-white">Add to cart</a></p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% endfor %} 
+                                    </div>
+                                </div> 
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

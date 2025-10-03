@@ -1,5 +1,9 @@
+# django imports
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
+
+# python imports
+from decimal import Decimal, ROUND_HALF_EVEN
 
 
 class Category(models.Model):
@@ -25,11 +29,10 @@ class Item(models.Model):
     def get_final_price(self):
         price = self.price
         if self.discount != 0:
-            price *= ((100-self.discount)/100)
+            price *= Decimal(((100-(self.discount))/100))
+            price = price.quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)
             return price
         return self.price
 
     def __str__(self):
         return f'{self.name} - {self.category.title if self.category else "No Category"}'
-
-
